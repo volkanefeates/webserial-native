@@ -1,0 +1,17 @@
+# Build & IDE artifacts
+*.pdb
+*.obj
+*.user
+*.suo
+.vs/
+.vscode/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# OS files
+Thumbs.db
+Desktop.ini
+.DS_Store
