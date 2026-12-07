@@ -84,11 +84,11 @@ def main():
         assert health["ok"] is True
     print("[PASS] HTTP /health + CORS + Chrome PNA headers verified")
 
-    with urllib.request.urlopen(f"http://{HOST}:{PORT}/sdk/usb-bridge.js", timeout=3) as resp:
+    with urllib.request.urlopen(f"http://{HOST}:{PORT}/sdk/webserial-native.js", timeout=3) as resp:
         assert resp.status == 200
         js = resp.read().decode("utf-8")
-        assert "export class UsbBridge" in js
-    print("[PASS] HTTP /sdk/usb-bridge.js served cleanly")
+        assert "export class WebSerialNative" in js
+    print("[PASS] HTTP /sdk/webserial-native.js served cleanly")
 
     # 2) WebSocket connect + hello
     ws = FastWsClient(HOST, PORT)

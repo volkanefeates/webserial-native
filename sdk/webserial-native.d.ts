@@ -100,7 +100,7 @@ export declare class BridgePort {
   close(opts?: { force?: boolean }): Promise<void>;
 }
 
-export declare class UsbBridge {
+export declare class WebSerialNative {
   readonly isConnected: boolean;
   readonly serverInfo: { version: string; clientId: string; serverTimeUs: number } | null;
 
@@ -129,8 +129,10 @@ export declare class BridgeSerialPortShim {
 }
 
 export declare class BridgeSerialAdapter {
-  readonly bridge: UsbBridge;
+  readonly bridge: WebSerialNative;
   constructor(url?: string, options?: { token?: string; autoReconnect?: boolean; reconnectDelayMs?: number });
   getPorts(): Promise<BridgeSerialPortShim[]>;
   requestPort(path?: string): Promise<BridgeSerialPortShim>;
 }
+
+export { WebSerialNative as UsbBridge };

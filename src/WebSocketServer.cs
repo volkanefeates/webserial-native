@@ -8,7 +8,7 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Threading;
 
-namespace UsbSerialBridge
+namespace WebSerialNative
 {
     public sealed class HttpRequestInfo
     {

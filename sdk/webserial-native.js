@@ -1,7 +1,7 @@
 /**
- * UsbSerialBridge Modular JS SDK (v1.0.0)
+ * WebSerial Native Modular JS SDK (v1.1.0)
  *
- * Zero-dependency ES module for ultra-low-latency & high-throughput USB-Serial
+ * Zero-dependency ES module for ultra-low-latency & high-throughput serial
  * communication from ANY browser (Chrome, Edge, Firefox, Safari) or Web Worker.
  *
  * Binary wire opcodes (little-endian, zero JSON/Base64 on data path):
@@ -222,7 +222,7 @@ export class BridgePort {
   _handleRx(bytes, timestampUs) {
     const meta = { timestampUs, portId: this.portId };
     for (const fn of this._dataListeners) {
-      try { fn(bytes, meta); } catch (err) { console.error('[UsbBridge] onData error:', err); }
+      try { fn(bytes, meta); } catch (err) { console.error('[WebSerialNative] onData error:', err); }
     }
   }
 
@@ -232,7 +232,7 @@ export class BridgePort {
     info.timestampUs = timestampUs;
     this.pins = info;
     for (const fn of this._signalListeners) {
-      try { fn(info); } catch (err) { console.error('[UsbBridge] onSignals error:', err); }
+      try { fn(info); } catch (err) { console.error('[WebSerialNative] onSignals error:', err); }
     }
   }
 
@@ -262,15 +262,15 @@ export class BridgePort {
     }
     this._pendingAcks.clear();
     for (const fn of this._closeListeners) {
-      try { fn(reason); } catch (err) { console.error('[UsbBridge] onClose error:', err); }
+      try { fn(reason); } catch (err) { console.error('[WebSerialNative] onClose error:', err); }
     }
   }
 }
 
 /**
- * Main client connecting any web application to the local native UsbSerialBridge daemon.
+ * Main client connecting any web application to the local native WebSerialNative engine.
  */
-export class UsbBridge {
+export class WebSerialNative {
   /**
    * @param {string} [url='ws://127.0.0.1:8765/ws']
    * @param {{ token?: string, autoReconnect?: boolean, reconnectDelayMs?: number }} [options]
@@ -302,7 +302,7 @@ export class UsbBridge {
   }
 
   /**
-   * Fast probe to check if the shared UsbSerialBridge daemon is already running locally.
+   * Fast probe to check if the local WebSerialNative engine is already running.
    * Returns health JSON object if running, or null if unreachable.
    */
   static async probe(httpBaseUrl = 'http://127.0.0.1:8765', timeoutMs = 400) {
@@ -353,7 +353,7 @@ export class UsbBridge {
           settled = true;
           this._connectPromise = null;
           try { ws.close(); } catch { }
-          reject(new Error(`Bridge connection timeout (${wsUrl}). Is UsbSerialBridge.exe running?`));
+          reject(new Error(`Engine connection timeout (${wsUrl}). Is WebSerialNative.exe running?`));
         }
       }, timeoutMs);
 
@@ -384,7 +384,7 @@ export class UsbBridge {
           clearTimeout(timer);
           settled = true;
           this._connectPromise = null;
-          reject(new Error(`Cannot connect to UsbSerialBridge at ${wsUrl}`));
+          reject(new Error(`Cannot connect to WebSerialNative at ${wsUrl}`));
         }
       };
 
@@ -602,7 +602,7 @@ export class UsbBridge {
 
 /**
  * Web Serial API drop-in adapter!
- * Lets existing apps written for `navigator.serial` switch to UsbSerialBridge
+ * Lets existing apps written for `navigator.serial` switch to WebSerialNative
  * with minimal code changes (works in Firefox/Safari too, and avoids Chrome Web Serial lag).
  */
 export class BridgeSerialPortShim {
@@ -691,7 +691,7 @@ export class BridgeSerialPortShim {
 
 export class BridgeSerialAdapter {
   constructor(url = 'ws://127.0.0.1:8765/ws', options = {}) {
-    this.bridge = new UsbBridge(url, options);
+    this.bridge = new WebSerialNative(url, options);
   }
 
   async getPorts() {
@@ -713,3 +713,6 @@ export class BridgeSerialAdapter {
     return new BridgeSerialPortShim(this.bridge, firstPhysical);
   }
 }
+
+// Backward-compatible alias
+export { WebSerialNative as UsbBridge };

@@ -10,10 +10,10 @@ if not exist "%CSC%" (
 
 if not exist bin mkdir bin
 
-echo Derleniyor: bin\UsbSerialBridge.exe (x64, optimize+)...
+echo Derleniyor: bin\WebSerialNative.exe (x64, optimize+)...
 "%CSC%" /nologo /optimize+ /platform:x64 /target:exe ^
   /reference:System.Web.Extensions.dll ^
-  /out:bin\UsbSerialBridge.exe ^
+  /out:bin\WebSerialNative.exe ^
   src\Program.cs src\NativeSerial.cs src\PortManager.cs src\WebSocketServer.cs src\BridgeProtocol.cs
 
 if errorlevel 1 (
@@ -21,5 +21,5 @@ if errorlevel 1 (
     exit /b 1
 )
 
-echo [TAMAM] bin\UsbSerialBridge.exe hazir.
+echo [TAMAM] bin\WebSerialNative.exe hazir.
 endlocal

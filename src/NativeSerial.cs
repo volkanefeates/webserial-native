@@ -8,7 +8,7 @@ using System.Threading;
 using Microsoft.Win32;
 using Microsoft.Win32.SafeHandles;
 
-namespace UsbSerialBridge
+namespace WebSerialNative
 {
     public sealed class SerialPortInfo
     {
@@ -943,7 +943,7 @@ namespace UsbSerialBridge
                 SerialPortInfo virt = new SerialPortInfo();
                 virt.Path = "VIRTUAL_LOOPBACK";
                 virt.FriendlyName = "Built-in Virtual Loopback (Benchmark / Test)";
-                virt.Manufacturer = "UsbSerialBridge";
+                virt.Manufacturer = "WebSerialNative";
                 virt.HardwareId = "VIRTUAL\\LOOPBACK";
                 virt.VendorId = "0000";
                 virt.ProductId = "0001";

@@ -6,7 +6,7 @@ using System.Text;
 using System.Threading;
 using System.Web.Script.Serialization;
 
-namespace UsbSerialBridge
+namespace WebSerialNative
 {
     public sealed class BridgeController : IDisposable
     {
@@ -430,9 +430,9 @@ namespace UsbSerialBridge
                 res["ports"] = SerializePorts(list);
                 return LowLatencyWsServer.BuildHttpResponse("200 OK", "application/json; charset=utf-8", Encoding.UTF8.GetBytes(ToJson(res)));
             }
-            if (p == "/sdk/usb-bridge.js")
+            if (p == "/sdk/webserial-native.js" || p == "/sdk/usb-bridge.js")
             {
-                return ServeFile(Path.Combine(_rootDir, "sdk", "usb-bridge.js"), "application/javascript; charset=utf-8");
+                return ServeFile(Path.Combine(_rootDir, "sdk", "webserial-native.js"), "application/javascript; charset=utf-8");
             }
             if (!string.IsNullOrEmpty(_staticDir))
             {
@@ -444,7 +444,7 @@ namespace UsbSerialBridge
                 info["ok"] = true;
                 info["ws"] = "/ws";
                 info["rawWs"] = "/raw?com=COMx&baud=115200";
-                info["sdk"] = "/sdk/usb-bridge.js";
+                info["sdk"] = "/sdk/webserial-native.js";
                 return LowLatencyWsServer.BuildHttpResponse("200 OK", "application/json; charset=utf-8", Encoding.UTF8.GetBytes(ToJson(info)));
             }
             return null;

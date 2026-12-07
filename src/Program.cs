@@ -4,7 +4,7 @@ using System.Diagnostics;
 using System.IO;
 using System.Threading;
 
-namespace UsbSerialBridge
+namespace WebSerialNative
 {
     public static class Program
     {
@@ -42,11 +42,11 @@ namespace UsbSerialBridge
             string rootDir = FindRootDir(exeDir);
 
             Console.WriteLine("============================================================");
-            Console.WriteLine("  USB-Serial Ultra-Low-Latency Bridge v" + BridgeController.VERSION);
+            Console.WriteLine("  WebSerial Native Engine v" + BridgeController.VERSION);
             Console.WriteLine("============================================================");
             Console.WriteLine("  WebSocket : ws://" + host + ":" + port + "/ws  (SDK multiplexed)");
             Console.WriteLine("  Raw WS    : ws://" + host + ":" + port + "/raw?com=COMx&baud=115200&minGapMs=0");
-            Console.WriteLine("  JS SDK    : http://" + host + ":" + port + "/sdk/usb-bridge.js");
+            Console.WriteLine("  JS SDK    : http://" + host + ":" + port + "/sdk/webserial-native.js");
             if (!string.IsNullOrEmpty(staticDir)) Console.WriteLine("  Web App   : http://" + host + ":" + port + "/  (" + staticDir + ")");
             if (!string.IsNullOrEmpty(token)) Console.WriteLine("  Auth      : token enabled");
             if (!string.IsNullOrEmpty(allowOrigin)) Console.WriteLine("  Origins   : " + allowOrigin);
@@ -110,7 +110,7 @@ namespace UsbSerialBridge
             catch (System.Net.Sockets.SocketException sex)
             {
                 Console.WriteLine("[ERROR] Cannot bind " + host + ":" + port + " (" + sex.Message + ")");
-                Console.WriteLine("        Shared UsbSerialBridge may already be running on this port.");
+                Console.WriteLine("        WebSerialNative may already be running on this port.");
                 return 2;
             }
 
@@ -120,7 +120,7 @@ namespace UsbSerialBridge
 
         private static string FindRootDir(string exeDir)
         {
-            // When running from usb-serial-bridge\bin\UsbSerialBridge.exe, parent is rootDir
+            // When running from webserial-native\bin\WebSerialNative.exe, parent is rootDir
             if (Directory.Exists(Path.Combine(exeDir, "sdk"))) return exeDir;
             DirectoryInfo parent = Directory.GetParent(exeDir.TrimEnd('\\', '/'));
             if (parent != null && Directory.Exists(Path.Combine(parent.FullName, "sdk")))
@@ -130,7 +130,7 @@ namespace UsbSerialBridge
 
         private static void PrintUsage()
         {
-            Console.WriteLine("Usage: UsbSerialBridge.exe [options]");
+            Console.WriteLine("Usage: WebSerialNative.exe [options]");
             Console.WriteLine("  --host <ip>              Bind IP (default: 127.0.0.1)");
             Console.WriteLine("  --port <num>             TCP port (default: 8765)");
             Console.WriteLine("  --token <secret>         Require ?token=<secret> on WebSocket");
